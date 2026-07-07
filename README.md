@@ -2,7 +2,7 @@
 
 Pipeline lengkap untuk analisis sentimen opini publik terhadap kebijakan Bahan Bakar Minyak (BBM) di Indonesia. Mencakup pembersihan teks, pelabelan otomatis menggunakan model Transformer (IndoBERT), pelatihan model machine learning klasik, fine-tuning model BERT, hingga visualisasi hasil lewat dashboard interaktif.
 
-## 📊 Hasil & Performa Model
+## Hasil & Performa Model
 
 | Model | Akurasi |
 |---|---|
@@ -25,10 +25,6 @@ Pipeline lengkap untuk analisis sentimen opini publik terhadap kebijakan Bahan B
 - Perbandingan beberapa strategi *model-selection* (F1-weighted vs eval_loss vs **F1-macro**) — F1-macro terpilih karena tidak bias terhadap kelas mayoritas.
 - Pembatasan jumlah epoch berdasarkan bukti empiris untuk mencegah overfitting.
 
-
-## 🖼️ Demo Dashboard
-
-*Update Soon*
 
 ## Fitur Utama
 
@@ -129,8 +125,6 @@ Untuk melatih model BERT khusus Anda sendiri (yang akan memberikan performa terb
 python src/finetune_bert.py
 ```
 **Catatan**: Fine-tuning model BERT sangat intensif secara komputasi dan direkomendasikan untuk dijalankan pada lingkungan dengan GPU.
-
-Model hasil fine-tuning juga tersedia di Hugging Face Hub: _tambahkan link setelah diunggah, misal `https://huggingface.co/<username>/finetuned-bert-sentiment-bbm`_
 
 #### d. Menjalankan Dashboard Interaktif
 

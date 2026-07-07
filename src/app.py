@@ -225,7 +225,7 @@ if df is None or classical_models is None or eval_results is None:
 
 page = st.sidebar.radio(
     "Pilih Halaman",
-    ["Overview", "Eksplorasi Data", "Perbandingan Model", "Coba Sendiri", "Analisis Kesalahan"],
+    ["Overview", "Eksplorasi Data", "Perbandingan Model", "Analisis Kesalahan"],
 )
 
 st.sidebar.markdown("---")
@@ -442,58 +442,9 @@ elif page == "Perbandingan Model":
         fig_radar.update_layout(polar=dict(radialaxis=dict(visible=True, range=[0, 1])), showlegend=True, height=500)
         st.plotly_chart(fig_radar, use_container_width=True)
 
-# ============================================================
-# HALAMAN 4: COBA SENDIRI (LIVE DEMO)
-# ============================================================
-elif page == "Coba Sendiri":
-    st.title("Coba Prediksi Sentimen Sendiri")
-    st.markdown("Masukkan kalimat/opini terkait BBM, lihat bagaimana tiap model mengklasifikasikannya secara langsung.")
-
-    available_models = ["Fine-tuned BERT"] + list(classical_models.keys()) if bert_model else list(classical_models.keys())
-    model_choice = st.selectbox("Pilih model", available_models)
-
-    example_texts = [
-        "Harga BBM naik lagi, rakyat kecil makin susah",
-        "Subsidi BBM tepat sasaran, bagus untuk masyarakat",
-        "Pemerintah mengumumkan harga BBM per 1 Januari",
-    ]
-    example_choice = st.selectbox("Atau pilih contoh kalimat", ["(tulis sendiri)"] + example_texts)
-    default_text = "" if example_choice == "(tulis sendiri)" else example_choice
-
-    user_text = st.text_area("Teks opini:", value=default_text, height=100, placeholder="Contoh: Kenaikan harga BBM sangat memberatkan...")
-
-    if st.button("Prediksi Sentimen", type="primary"):
-        if not user_text.strip():
-            st.warning("Silakan masukkan teks terlebih dahulu.")
-        else:
-            with st.spinner("Menganalisis..."):
-                if model_choice == "Fine-tuned BERT" and bert_model is not None:
-                    pred_label, scores = predict_bert_single(user_text, bert_tokenizer, bert_model)
-                else:
-                    pred_label, scores = predict_classical_single(user_text, model_choice, classical_models, tfidf)
-
-            color = SENTIMENT_COLORS.get(pred_label, "#333")
-            st.markdown(
-                f"### Hasil Prediksi: <span style='color:{color}'>{pred_label.upper()} </span>",
-                unsafe_allow_html=True,
-            )
-
-            if scores:
-                scores_df = pd.DataFrame(list(scores.items()), columns=["Sentimen", "Skor"]).sort_values("Skor", ascending=False)
-                fig_scores = px.bar(
-                    scores_df, x="Sentimen", y="Skor", color="Sentimen",
-                    color_discrete_map=SENTIMENT_COLORS, text_auto=".1%",
-                )
-                fig_scores.update_layout(yaxis_range=[0, 1], showlegend=False, yaxis_tickformat=".0%")
-                st.plotly_chart(fig_scores, use_container_width=True)
-
-    st.caption(
-        "Catatan: prediksi ini murni demonstrasi model yang sudah dilatih pada data historis. "
-        "Model bisa saja keliru, terutama pada kalimat yang ambigu, sarkastik, atau di luar topik BBM."
-    )
 
 # ============================================================
-# HALAMAN 5: ANALISIS KESALAHAN
+# HALAMAN 4: ANALISIS KESALAHAN
 # ============================================================
 elif page == "Analisis Kesalahan":
     st.title("Analisis Kesalahan Prediksi (Error Analysis)")

@@ -6,9 +6,9 @@ Pipeline lengkap untuk analisis sentimen opini publik terhadap kebijakan Bahan B
 
 | Model | Akurasi |
 |---|---|
-| Logistic Regression | _isi dari accuracy_summary.json_ |
-| Naive Bayes | _isi dari accuracy_summary.json_ |
-| SVM | _isi dari accuracy_summary.json_ |
+| Logistic Regression | 0.7466 |
+| Naive Bayes | 0.7057 |
+| SVM | 0.7566 |
 | **Fine-tuned BERT** | **0.8787** |
 
 ### Detail Fine-tuned BERT pada Test Set (2.416 sampel)
@@ -28,9 +28,7 @@ Pipeline lengkap untuk analisis sentimen opini publik terhadap kebijakan Bahan B
 
 ## 🖼️ Demo Dashboard
 
-> _Tambahkan screenshot dashboard di sini, misal:_
-> `![Dashboard Overview](./assets/dashboard-overview.png)`
-> `![Perbandingan Model](./assets/dashboard-comparison.png)`
+*Update Soon*
 
 ## Fitur Utama
 

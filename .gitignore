@@ -1,0 +1,46 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Lingkungan Virtual
+venv/
+.venv/
+env/
+
+# File Konfigurasi IDE/Editor
+.vscode/
+.idea/
+.project
+.pydevproject
+.settings/
+*.DS_Store
+
+# Logs
+logs/*.log
+!logs/.gitkeep
+
+# Data files
+
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+models/train_set.json
+models/test_set.json
+
+# Model besar 
+models/finetuned-bert-sentiment/*
+!models/finetuned-bert-sentiment/.gitkeep
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints
+
+# Credential / Sensitive files
+.env
+.env.*
+*.key
+*.pem
+secrets.json
+config_local.json

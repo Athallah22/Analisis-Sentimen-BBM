@@ -1,0 +1,18 @@
+[
+    {
+        "Model":"Fine-tuned BERT",
+        "Akurasi":0.8787251656
+    },
+    {
+        "Model":"SVM",
+        "Akurasi":0.7566225166
+    },
+    {
+        "Model":"Logistic Regression",
+        "Akurasi":0.7466887417
+    },
+    {
+        "Model":"Naive Bayes",
+        "Akurasi":0.7057119205
+    }
+]
